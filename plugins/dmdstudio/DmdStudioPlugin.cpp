@@ -297,8 +297,8 @@ static void SetString(ScriptVariant* pRet, const std::string& v)
 
 static std::string ArgString(const ScriptVariant* pArgs, int i) { return pArgs[i].vString.string ? pArgs[i].vString.string : ""; }
 
-static void MSGPIAPI AddRef(void*, int, ScriptVariant*, ScriptVariant* pRet) { pRet->vUInt = 1; }
-static void MSGPIAPI Release(void*, int, ScriptVariant*, ScriptVariant* pRet) { pRet->vUInt = 1; }
+static void MSGPIAPI AddRef(void*, int, ScriptVariant*, ScriptVariant* pRet) { pRet->vUInt32 = 1; }
+static void MSGPIAPI Release(void*, int, ScriptVariant*, ScriptVariant* pRet) { pRet->vUInt32 = 1; }
 
 static void MSGPIAPI Poll(void*, int, ScriptVariant*, ScriptVariant* pRet)
 {
@@ -354,8 +354,8 @@ static void* MSGPIAPI CreateStudio() { static int dummy; return &dummy; }
 
 static ScriptClassDef studioClass { { "DmdStudio" }, CreateStudio, 8,
    {
-      { { "AddRef" },     { "ulong" },  0, {}, AddRef },
-      { { "Release" },    { "ulong" },  0, {}, Release },
+      { { "AddRef" },     { "uint32" },  0, {}, AddRef },
+      { { "Release" },    { "uint32" },  0, {}, Release },
       { { "Poll" },       { "string" }, 0, {}, Poll },
       { { "Done" },       { "void" },   2, { { "int" }, { "string" } }, Done },
       { { "Log" },        { "void" },   1, { { "string" } }, Log },
