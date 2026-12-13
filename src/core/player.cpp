@@ -68,6 +68,8 @@ MSGPI_EXPORT void MSGPIAPI AltSoundPluginLoad(const uint32_t sessionId, const Ms
 MSGPI_EXPORT void MSGPIAPI AltSoundPluginUnload();
 MSGPI_EXPORT void MSGPIAPI B2SPluginLoad(const uint32_t sessionId, const MsgPluginAPI* api);
 MSGPI_EXPORT void MSGPIAPI B2SPluginUnload();
+MSGPI_EXPORT void MSGPIAPI DmdStudioPluginLoad(const uint32_t sessionId, const MsgPluginAPI* api);
+MSGPI_EXPORT void MSGPIAPI DmdStudioPluginUnload();
 MSGPI_EXPORT void MSGPIAPI FlexDMDPluginLoad(const uint32_t sessionId, const MsgPluginAPI* api);
 MSGPI_EXPORT void MSGPIAPI FlexDMDPluginUnload();
 MSGPI_EXPORT void MSGPIAPI InspectorPluginLoad(const uint32_t sessionId, const MsgPluginAPI* api);
@@ -179,6 +181,7 @@ Player::Player(PinTable *const table, const PlayMode playMode, LoadProgress &loa
       { "AlphaDMD",   &AlphaDMDPluginLoad,   &AlphaDMDPluginUnload   },
       { "AltSound",   &AltSoundPluginLoad,   &AltSoundPluginUnload   },
       { "B2S",        &B2SPluginLoad,        &B2SPluginUnload        },
+      { "DmdStudio",  &DmdStudioPluginLoad,  &DmdStudioPluginUnload  },
       { "FlexDMD",    &FlexDMDPluginLoad,    &FlexDMDPluginUnload    },
       { "Inspector",  &InspectorPluginLoad,  &InspectorPluginUnload  },
       { "Nixie",      &NixiePluginLoad,      &NixiePluginUnload      },

@@ -132,6 +132,7 @@ jobs:
     name: Build ${{ matrix.artifact_prefix }}-${{ matrix.platform }}-${{ matrix.arch }}-${{ matrix.config }}
     runs-on: ${{ matrix.os }}
     needs: [ context, version, matrix ]
+    if: github.repository == 'vpinball/vpinball'   # dmdstudio fork: only the wasm build runs
     env:
       PACKAGE_PREFIX: ${{ matrix.artifact_prefix }}
     strategy:
@@ -328,6 +329,7 @@ jobs:
     name: Build ${{ matrix.artifact_prefix }}-${{ matrix.platform }}-${{ matrix.arch }}-${{ matrix.config }}
     runs-on: windows-2025-vs2026
     needs: [ context, version, matrix ]
+    if: github.repository == 'vpinball/vpinball'   # dmdstudio fork: only the wasm build runs
     env:
       PACKAGE_PREFIX: ${{ matrix.artifact_prefix }}
     strategy:
@@ -420,6 +422,7 @@ jobs:
     name: Build ${{ matrix.artifact_prefix }}-${{ matrix.board }}-${{ matrix.platform }}-${{ matrix.arch }}-${{ matrix.config }}
     runs-on: ${{ matrix.os }}
     needs: [ context, version, matrix ]
+    if: github.repository == 'vpinball/vpinball'   # dmdstudio fork: only the wasm build runs
     env:
       PACKAGE_PREFIX: ${{ matrix.artifact_prefix }}
     strategy:
@@ -496,6 +499,7 @@ jobs:
     name: Build VPinballX-ios-${{ matrix.config }}
     runs-on: xcode-27
     needs: [ context, version ]
+    if: github.repository == 'vpinball/vpinball'   # dmdstudio fork: only the wasm build runs
     strategy:
       fail-fast: false
       matrix:
@@ -568,6 +572,7 @@ jobs:
     name: Build VPinballX-android-${{ matrix.flavor }}-${{ matrix.config }}
     runs-on: ubuntu-26.04
     needs: [ context, version, matrix ]
+    if: github.repository == 'vpinball/vpinball'   # dmdstudio fork: only the wasm build runs
     strategy:
       fail-fast: false
       matrix:

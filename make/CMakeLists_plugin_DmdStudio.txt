@@ -1,0 +1,26 @@
+# plugin CMake file to be included in main project CMakelists
+
+# --- DmdStudio plugin ---
+
+set(CMAKE_CXX_STANDARD 20)
+
+set(DMDSTUDIO_PLUGIN_SOURCES
+   plugins/dmdstudio/DmdStudioPlugin.cpp
+)
+
+if(BUILD_STATIC)
+   add_compile_options(-fPIC)
+
+   add_library(DmdStudioPlugin STATIC ${DMDSTUDIO_PLUGIN_SOURCES})
+
+   target_include_directories(DmdStudioPlugin PUBLIC
+      ${CMAKE_SOURCE_DIR}/third-party/include
+      plugins
+      plugins/dmdstudio
+   )
+
+   set_target_properties(DmdStudioPlugin PROPERTIES
+      PREFIX ""
+      OUTPUT_NAME "plugin-dmdstudio"
+   )
+endif()
