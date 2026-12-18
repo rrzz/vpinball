@@ -62,6 +62,20 @@ private:
    uint64_t m_readIdx = 0;
    size_t m_capFrames = 0;
 
+   // Latency control of a live stream. The source and the audio device run on unrelated clocks, and the source is
+   // delivered in bursts from the game thread, so the queue is held around a target level: playback starts (and
+   // restarts after an underrun) once the target is queued, and an excess is played out without dropping any sound:
+   // near-silent passages are shortened, and the rest is read up to 2% faster (1% slower below the target).
+   size_t m_targetFrames = 0; // 0 disables latency control (play whatever is queued)
+   bool m_primed = false;
+   double m_readFrac = 0.; // Fractional read position between m_readIdx and m_readIdx + 1
+   double m_avgQueued = 0.; // Smoothed queue level, in frames
+   // Statistics, reported from Enqueue (game thread)
+   bool m_logStats = false;
+   uint64_t m_underruns = 0, m_underrunFrames = 0, m_trims = 0, m_trimmedFrames = 0;
+   uint64_t m_statReads = 0, m_statMin = UINT64_MAX, m_statMax = 0, m_statEnqueued = 0, m_statLastTick = 0;
+   double m_statSum = 0., m_statRatio = 1.;
+
    uint32_t m_frequency = 0;
    uint32_t m_channels = 0;
    bool m_isFloat = false;

@@ -123,6 +123,10 @@ jobs:
             ]}'
             ANDROID_FLAVORS='["mobile"]'
           fi
+          if [[ "${{ github.repository }}" != "vpinball/vpinball" ]]; then
+            # audio-latency fork: only the Windows x64 build runs
+            DESKTOP='{"include":[{"os":"windows-2025-vs2026","type":"BGFX","platform":"windows","arch":"x64","config":"Release","standalone":true,"artifact_prefix":"VPinballX"}]}'
+          fi
           echo "desktop=$(echo "$DESKTOP" | jq -c .)" >> $GITHUB_OUTPUT
           echo "dx=$(echo "$DX" | jq -c .)" >> $GITHUB_OUTPUT
           echo "sbc=$(echo "$SBC" | jq -c .)" >> $GITHUB_OUTPUT
@@ -325,6 +329,7 @@ jobs:
           archive: false
 
   build-dx:
+    if: github.repository == 'vpinball/vpinball'   # audio-latency fork: only the Windows x64 build runs
     name: Build ${{ matrix.artifact_prefix }}-${{ matrix.platform }}-${{ matrix.arch }}-${{ matrix.config }}
     runs-on: windows-2025-vs2026
     needs: [ context, version, matrix ]
@@ -417,6 +422,7 @@ jobs:
           archive: false
 
   build-sbc:
+    if: github.repository == 'vpinball/vpinball'   # audio-latency fork: only the Windows x64 build runs
     name: Build ${{ matrix.artifact_prefix }}-${{ matrix.board }}-${{ matrix.platform }}-${{ matrix.arch }}-${{ matrix.config }}
     runs-on: ${{ matrix.os }}
     needs: [ context, version, matrix ]
@@ -493,6 +499,7 @@ jobs:
           archive: false
 
   build-ios:
+    if: github.repository == 'vpinball/vpinball'   # audio-latency fork: only the Windows x64 build runs
     name: Build VPinballX-ios-${{ matrix.config }}
     runs-on: xcode-27
     needs: [ context, version ]
@@ -565,6 +572,7 @@ jobs:
           archive: false
 
   build-android:
+    if: github.repository == 'vpinball/vpinball'   # audio-latency fork: only the Windows x64 build runs
     name: Build VPinballX-android-${{ matrix.flavor }}-${{ matrix.config }}
     runs-on: ubuntu-26.04
     needs: [ context, version, matrix ]
@@ -694,6 +702,7 @@ jobs:
           archive: false
 
   build-wasm:
+    if: github.repository == 'vpinball/vpinball'   # audio-latency fork: only the Windows x64 build runs
     name: Build VPinballX-wasm-${{ matrix.config }}
     runs-on: ubuntu-26.04
     needs: [ context, version ]
